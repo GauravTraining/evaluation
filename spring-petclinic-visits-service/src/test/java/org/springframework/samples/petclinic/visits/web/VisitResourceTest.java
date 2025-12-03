@@ -12,6 +12,8 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 
 
+import java.util.Optional;
+
 import static java.util.Arrays.asList;
 import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -57,5 +59,32 @@ class VisitResourceTest {
             .andExpect(jsonPath("$.items[0].petId").value(111))
             .andExpect(jsonPath("$.items[1].petId").value(222))
             .andExpect(jsonPath("$.items[2].petId").value(222));
+    }
+
+    @Test
+    void shouldFetchVisitById() throws Exception {
+        given(visitRepository.findById(1))
+            .willReturn(Optional.of(
+                Visit.VisitBuilder.aVisit()
+                    .id(1)
+                    .petId(111)
+                    .description("Test visit")
+                    .build()
+            ));
+
+        mvc.perform(get("/visits/1"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.id").value(1))
+            .andExpect(jsonPath("$.petId").value(111))
+            .andExpect(jsonPath("$.description").value("Test visit"));
+    }
+
+    @Test
+    void shouldReturn404WhenVisitNotFound() throws Exception {
+        given(visitRepository.findById(999))
+            .willReturn(Optional.empty());
+
+        mvc.perform(get("/visits/999"))
+            .andExpect(status().isNotFound());
     }
 }
