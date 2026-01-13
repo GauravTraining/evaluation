@@ -41,6 +41,13 @@ spring:
           filters:
             - StripPrefix=2
             - CircuitBreaker=name=genaiCircuitBreaker,fallbackUri=/fallback
+        - id: quiz-service
+          uri: lb://quiz-service
+          predicates:
+            - Path=/api/quiz/**
+          filters:
+            - StripPrefix=2
+            - CircuitBreaker=name=quizCircuitBreaker,fallbackUri=/fallback
 
 ---
 spring:

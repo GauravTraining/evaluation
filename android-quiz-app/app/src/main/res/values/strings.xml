@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Image Quiz App</string>
+    <string name="title_main">Image Quiz</string>
+    <string name="title_camera">Take Picture</string>
+    <string name="title_quiz">Quiz</string>
+    <string name="title_result">Results</string>
+
+    <!-- Main Activity -->
+    <string name="welcome_message">Welcome to Image Quiz!</string>
+    <string name="instruction_text">Take a picture of any text content and we\'ll create a quiz for you. Answer questions using your voice!</string>
+    <string name="btn_start_camera">Take Picture</string>
+
+    <!-- Camera Activity -->
+    <string name="btn_capture">Capture</string>
+    <string name="btn_retake">Retake</string>
+    <string name="btn_use_photo">Use This Photo</string>
+    <string name="camera_permission_required">Camera permission is required to take pictures</string>
+    <string name="camera_error">Error starting camera</string>
+
+    <!-- Quiz Activity -->
+    <string name="question_label">Question %1$d of %2$d</string>
+    <string name="btn_speak_question">Speak Question</string>
+    <string name="btn_record_answer">Record Answer</string>
+    <string name="btn_stop_recording">Stop Recording</string>
+    <string name="btn_submit_answer">Submit Answer</string>
+    <string name="btn_next_question">Next Question</string>
+    <string name="listening">Listening...</string>
+    <string name="processing">Processing...</string>
+    <string name="correct_answer">Correct!</string>
+    <string name="incorrect_answer">Incorrect</string>
+    <string name="audio_permission_required">Microphone permission is required for voice input</string>
+
+    <!-- Result Activity -->
+    <string name="quiz_complete">Quiz Complete!</string>
+    <string name="score_text">Your Score: %1$d / %2$d</string>
+    <string name="percentage_text">%1$d%%</string>
+    <string name="btn_new_quiz">Start New Quiz</string>
+    <string name="btn_exit">Exit</string>
+
+    <!-- Error Messages -->
+    <string name="error_upload">Error uploading image</string>
+    <string name="error_network">Network error. Please check your connection.</string>
+    <string name="error_server">Server error. Please try again.</string>
+    <string name="error_no_text">Could not extract text from image. Please try with a clearer image.</string>
+    <string name="error_speech_recognition">Speech recognition not available</string>
+    <string name="error_tts">Text-to-speech not available</string>
+</resources>
